@@ -256,7 +256,7 @@ export const BLOG_REVIEWS: BlogPost[] = [
     title: "Free roadmap software: what's actually free in 2026",
     description:
       "Free roadmap software claims are everywhere, but most hide a trial or a user cap. Here's how to tell genuinely free tools from freemium in disguise.",
-    date: "2026-07-04",
+    date: "2026-11-26",
     keyword: "roadmap software free",
     category: "Reviews",
     author: "Feedlark Team",
@@ -274,9 +274,9 @@ export const BLOG_REVIEWS: BlogPost[] = [
         "Does the vendor's own pricing page use the word 'trial' anywhere near the word 'free'?",
       ] },
       { h2: "Feedlark: what's actually free", p: "Feedlark's free plan includes a feedback board, a public roadmap and a changelog, with no cap on end-users and no expiry date. You do not need a credit card to [sign up](/signup), and the plan does not convert into a trial after a set period. The paid [Pro plan](/pricing), at $19 per admin seat, adds custom branding, private boards and team roles. Nothing about the core roadmap experience, posting, voting, viewing the public roadmap, is held back for paying customers, which is the clearest test of whether a free plan is real." },
-      { h2: "Featurebase: free tier with some depth locked away", p: "Featurebase is free for unlimited end-users, which is a genuinely strong starting point. Where it differs from Feedlark is in feature depth: several of its more advanced tools, including deeper segmentation and help centre features, sit behind paid seats starting from $29 a month. That is a fair model, not a trap, but it means the free plan is a smaller slice of the full product than Feedlark's is." },
+      { h2: "Featurebase: free tier with some depth locked away", p: "Featurebase's free plan allows unlimited end-users but only one teammate with full access, checked against its pricing page on 26 November 2026, so it suits a solo founder far better than a team. Where it differs from Feedlark is in feature depth: several of its more advanced tools, including deeper segmentation and help centre features, sit behind paid seats starting from $29 a month. That is a fair model, not a trap, but it means the free plan is a smaller slice of the full product than Feedlark's is." },
       { h2: "Fider: free but not hosted for you", p: "Fider is open source, so the software itself costs nothing regardless of scale. The catch is that nobody hosts it for you: you need a server, a database and someone able to maintain both. For a team with in-house DevOps capacity, that trade is worth making. For most small SaaS teams, the hosting and maintenance overhead outweighs the money saved." },
-      { h2: "Canny and Productboard: free trials wearing a free-plan costume", p: "Canny's free plan caps at 25 tracked users in total, a limit an engaged feedback board can reach within days of launch, at which point you are choosing a paid tier under time pressure rather than on your own schedule. Our [full breakdown of Canny's pricing](/blog/canny-pricing-explained) covers exactly how that plays out. Productboard, meanwhile, has no meaningful free plan at all: it is built around per-maker pricing aimed at larger product teams, and our [guide to Productboard alternatives](/blog/productboard-alternatives) is the better read if that is the tool you are comparing against." },
+      { h2: "Canny and Productboard: a user cap and a sales-led price", p: "Canny's free plan caps at 25 tracked users in total, a limit an engaged feedback board can reach within days of launch, at which point you are choosing a paid tier under time pressure rather than on your own schedule. Canny's pricing page, checked on 26 November 2026, lists its entry paid plan at $79 a month billed yearly. Our [full breakdown of Canny's pricing](/blog/canny-pricing-explained) covers exactly how that plays out. Productboard, meanwhile, lists no free plan or trial on its pricing page: it bills per maker, with a minimum of five makers on its Business and Enterprise plans and prices available only on request. It is built around that pricing aimed at larger product teams, and our [guide to Productboard alternatives](/blog/productboard-alternatives) is the better read if that is the tool you are comparing against." },
       { h2: "The upgrade path: what should trigger paying", p: "A well-designed free plan should make you pay for things that add convenience, not things that unlock basic use. Custom branding, private internal boards, single sign-on and advanced permissions are reasonable reasons to upgrade. Being forced to pay because your 26th customer voted on an idea is not. When you compare tools, check which category each upgrade trigger falls into before you commit, because that decision determines whether your bill grows in step with your team or in step with your customers." },
       { h2: "Why this matters for the decision you actually make", p: "A public roadmap only works if people trust it will still be there next month, and that trust matters more than most teams expect: Zendesk's 2026 CX Trends research found that 63% of customers say their [demand for transparency from companies has risen](https://cxtrends.zendesk.com/). Picking a tool whose free plan might vanish or convert to a paid trial halfway through the year undermines that trust before you have had a chance to build it. It is worth reading a little discovery theory here too: Nielsen Norman Group's [guide to running discovery research](https://www.nngroup.com/articles/discovery-study-guide/) makes the point that customers need a consistent place to be heard, not a moving target." },
       { h2: "How to spot a disguised trial in five minutes", ul: [
@@ -293,10 +293,10 @@ export const BLOG_REVIEWS: BlogPost[] = [
         head: ["Tool", "Advertised as", "User cap", "Expires or converts to trial"],
         rows: [
           ["Feedlark", "Free plan", "None", "No"],
-          ["Featurebase", "Free plan", "None (core features)", "No"],
+          ["Featurebase", "Free plan", "One teammate seat; end users unlimited", "No"],
           ["Fider", "Free (self-hosted)", "None", "No"],
           ["Canny", "Free plan", "25 tracked users", "Requires upgrade at cap"],
-          ["Productboard", "Trial", "N/A", "Yes, converts to paid"],
+          ["Productboard", "No free plan listed", "N/A", "No; per-maker pricing from sales"],
         ],
       } },
     ],

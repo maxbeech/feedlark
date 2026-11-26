@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-26: Content lifecycle refresh of two roadmap guides
+
+- `online-roadmap-tools-compared`: prices and free-plan terms re-checked against each vendor's pricing page. Aha! ($59 per user a month billed annually, 30-day trial), Roadmunk ($19 per editor billed annually, 14-day trial, pricing now on Tempo's site) and Productboard (per maker, five-maker minimum, quote only) were corrected, and ProductPlan's free-plan claim was replaced with its per-builder billing. The table and takeaways were updated to match.
+- `roadmap-software-free-buyers-guide`: Featurebase's free plan is corrected to one teammate seat with unlimited end users (it previously read as no cap). The Productboard row now says no free plan is listed, and the Canny paragraph cites its current $79 a month billed-yearly Pro price.
+- Both posts carry a 26 November 2026 date after the substantive update.
+
 ## 2026-11-17: llms.txt links the about page and SaaS use case
 
 - `/llms.txt` now also lists `/about` and `/use-cases/saas`, two live public pages that AI assistants could not previously discover from it. No docs, tools or API page exists yet, so none is linked.
