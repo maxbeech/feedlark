@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-01: Clarify free roadmap plans and feedback-loop practice
+
+- Updated the free roadmap software guide to reflect Productboard's current free Spark account, distinguish its AI credits from a free roadmap suite, and link to Productboard's own support and pricing pages.
+- Reworked the product feedback loop guide's opening answer and replaced a one-size-fits-all cycle length with a practical weekly review and release-notification cadence.
+- Added content regression checks for both updates.
+
 ## 2026-11-26: Content lifecycle refresh of two roadmap guides
 
 - `online-roadmap-tools-compared`: prices and free-plan terms re-checked against each vendor's pricing page. Aha! ($59 per user a month billed annually, 30-day trial), Roadmunk ($19 per editor billed annually, 14-day trial, pricing now on Tempo's site) and Productboard (per maker, five-maker minimum, quote only) were corrected, and ProductPlan's free-plan claim was replaced with its per-builder billing. The table and takeaways were updated to match.

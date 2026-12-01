@@ -52,6 +52,20 @@ describe("blog SEO constraints", () => {
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const p of BLOG_POSTS) expect(p.blocks.length).toBeGreaterThan(2);
   });
+  it("explains Productboard's free Spark account separately from a free roadmap suite", () => {
+    const guide = BLOG_POSTS.find((post) => post.slug === "roadmap-software-free-buyers-guide");
+    const copy = guide?.blocks.map((block) => [block.p, block.h2, ...(block.ul ?? [])].filter(Boolean).join(" ")).join(" ") ?? "";
+    expect(copy).toContain("50 AI credits a month");
+    expect(copy).toContain("support.productboard.com/hc/en-us/articles/48438638045459-Spark-pricing-and-billing-FAQ");
+    expect(copy).toContain("not the same as a free, full-featured public roadmap and feedback product");
+  });
+  it("answers the feedback-loop query with a definition and a repeatable operating cadence", () => {
+    const guide = BLOG_POSTS.find((post) => post.slug === "what-is-a-product-feedback-loop");
+    const copy = guide?.blocks.map((block) => [block.p, block.h2, ...(block.ul ?? [])].filter(Boolean).join(" ")).join(" ") ?? "";
+    expect(copy).toContain("A product feedback loop is a repeatable cycle");
+    expect(copy).toContain("review new feedback once a week");
+    expect(copy).toContain("notify its voters as part of the release checklist");
+  });
   it("every post has an author and a category", () => {
     for (const p of BLOG_POSTS) {
       expect(p.author, `missing author: ${p.slug}`).toBeTruthy();

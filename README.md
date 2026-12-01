@@ -31,6 +31,7 @@ walk sign up, log in, create a board, hit a Pro prompt and upgrade; each step sh
 - **Growth**: organic SEO (`/alternatives/*`, category + programmatic pages, blog) + GEO (`llms.txt`,
   structured data, every public board/roadmap/changelog is crawlable & AI-citable).
 - **Editorial content**: code-backed blog posts in `src/lib/content/` are generated into `/blog`, individual canonical article pages and `sitemap.xml`. Each post includes keyword metadata, accessible featured-image text, FAQ schema and source links.
+- The free roadmap software guide distinguishes Productboard's free Spark account from a full free roadmap suite, and the product feedback loop guide gives teams a weekly review and release-notification cadence.
 
 ## Stack
 
