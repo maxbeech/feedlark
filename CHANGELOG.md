@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07: One JSON-LD document per script tag
+
+- Pages that describe several things (the home page has Organization, WebSite, SoftwareApplication and FAQPage) now render one JSON-LD object with a single `@context` and an `@graph`, not a bare array. Readers that take `@context` straight off the parsed script, such as the browser script behind FEEDLARK_WEB-1, no longer throw (`jsonLdDocument` in `src/lib/structured-data.ts`).
+
 ## 2026-12-01: Clarify free roadmap plans and feedback-loop practice
 
 - Updated the free roadmap software guide to reflect Productboard's current free Spark account, distinguish its AI credits from a free roadmap suite, and link to Productboard's own support and pricing pages.

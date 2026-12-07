@@ -7,6 +7,28 @@ export function jsonLdString(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
+/**
+ * One JSON-LD document per script tag. Several nodes become a single object
+ * with one `@context` and an `@graph`, never a bare top-level array. Both are
+ * valid JSON-LD, but plenty of readers (browser extensions, crawlers, SEO
+ * tools) take `doc["@context"]` straight off whatever they parse, and a bare
+ * array threw `undefined is not an object (evaluating 'r["@context"].toLowerCase')`
+ * on the home page in Safari (FEEDLARK_WEB-1).
+ */
+export function jsonLdDocument(data: Record<string, unknown> | Record<string, unknown>[]): Record<string, unknown> {
+  if (!Array.isArray(data)) return data;
+  if (data.length === 1) return data[0];
+  const context = (data.find((node) => typeof node["@context"] === "string")?.["@context"] as string | undefined) ?? "https://schema.org";
+  return {
+    "@context": context,
+    "@graph": data.map((node) => {
+      const rest = { ...node };
+      delete rest["@context"];
+      return rest;
+    }),
+  };
+}
+
 /** FAQ answers carry inline `[label](url)` links for the page; the schema text keeps only the label. */
 export function faqJsonLd(faqs: { q: string; a: string }[]) {
   return {

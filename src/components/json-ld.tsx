@@ -1,4 +1,4 @@
-import { jsonLdString } from "@/lib/structured-data";
+import { jsonLdDocument, jsonLdString } from "@/lib/structured-data";
 
 export {
   faqJsonLd,
@@ -7,6 +7,7 @@ export {
   websiteJsonLd,
   breadcrumbJsonLd,
   jsonLdString,
+  jsonLdDocument,
 } from "@/lib/structured-data";
 
 /**
@@ -16,6 +17,6 @@ export {
  */
 export function JsonLd({ data }: { data: Record<string, unknown> | Record<string, unknown>[] }) {
   return (
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(data) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLdDocument(data)) }} />
   );
 }
