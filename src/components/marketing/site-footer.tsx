@@ -30,6 +30,7 @@ const cols: { title: string; links: { href: string; label: string }[] }[] = [
       { href: "/use-cases/indie-hackers", label: "For indie hackers" },
       { href: "/use-cases/startups", label: "For startups" },
       { href: "/use-cases/mobile-apps", label: "For mobile apps" },
+      { href: "/use-cases/agencies", label: "For agencies" },
     ],
   },
   {
