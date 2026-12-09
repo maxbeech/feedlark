@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-09: Consolidate the user feedback platform guide into the user feedback tools guide
+
+- `user-feedback-platform-guide` (3 impressions in 90 days, average position 39) is merged into `user-feedback-tools` (24 impressions, position 25). The survivor gains a platform-differentiators section, a stage-matching table and a short evaluation exercise.
+- `/blog/user-feedback-platform-guide` now 301s to `/blog/user-feedback-tools`. The page is removed from the blog data, so it drops out of the sitemap.
+- `user-feedback-tools` carries a 9 December 2026 date after the substantive update.
+- `test/seo-routing.test.ts` asserts the new redirect points at a published post.
+
 ## 2026-12-07: One JSON-LD document per script tag
 
 - Pages that describe several things (the home page has Organization, WebSite, SoftwareApplication and FAQPage) now render one JSON-LD object with a single `@context` and an `@graph`, not a bare array. Readers that take `@context` straight off the parsed script, such as the browser script behind FEEDLARK_WEB-1, no longer throw (`jsonLdDocument` in `src/lib/structured-data.ts`).

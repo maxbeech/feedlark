@@ -181,7 +181,7 @@ export const BLOG_FEEDBACK_BASICS: BlogPost[] = [
     title: "User feedback tools: a practical guide",
     description:
       "User feedback tools help product teams collect, organise and act on what customers want. Here's how to choose the right one for your product.",
-    date: "2026-06-28",
+    date: "2026-12-09",
     keyword: "user feedback tools",
     category: "Academy",
     author: "Feedlark Team",
@@ -221,6 +221,13 @@ export const BLOG_FEEDBACK_BASICS: BlogPost[] = [
         "What does the free plan actually include?",
         "Can you export data if you switch tools later?",
       ] },
+      { h2: "What actually separates user feedback platforms", p: "Collection forms look much alike across the category, so the real differences show up after collection. Look at how well deduplication holds up once volume reaches the hundreds, whether prioritisation connects to a roadmap without manual re-entry, whether shipping a feature notifies voters automatically, and whether the bill grows with engagement or stays flat as more users take part. Roughly 38% of companies now treat feedback and NPS programmes as a core part of their CX strategy, according to a 2026 roundup from [Digital Applied](https://www.digitalapplied.com/blog/customer-experience-statistics-2026-cx-data-points). That makes these questions a standing budget decision rather than a one-off purchase." },
+      { table: { caption: "Matching a user feedback platform to product stage", head: ["Stage", "Priority", "What to deprioritise"], rows: [
+        ["Early stage, few dozen customers", "Fast setup, simple interface", "Advanced segmentation, deep integrations"],
+        ["Growth stage, hundreds of requests", "Automation: deduplication, roadmap sync, notifications", "Manual workflows that worked at low volume"],
+        ["Scale, thousands of requests", "Segmentation by customer value, API access", "Manual triage of every item"],
+      ] } },
+      { h2: "Run a short evaluation before you commit", p: "Before signing up, submit ten realistic requests, vote on several as if you were different customer segments, move two through to a shipped status, and time each step. If deduplication, roadmap linking or notification needs manual work during that exercise, expect the friction to compound once real volume arrives. Early-stage teams can get by with a simple board and a shared spreadsheet, but growth-stage teams should weigh automation far above visual polish." },
       { h2: "Popular tools compared", p: "Feedlark offers a free plan with unlimited users and boards, with feedback, roadmap and changelog in one product. Canny is widely used but charges per tracked user, which gets expensive as your user base grows. Featurebase is simpler and cheaper than Canny but has less depth in its roadmap and changelog features. Nolt is clean and minimal, suited to smaller teams, but charges per board rather than per seat." },
       { h2: "Rolling a feedback tool out without annoying your customers", ul: [
         "Announce the new board with one clear email, not a drip campaign of reminders",
