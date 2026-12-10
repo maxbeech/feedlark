@@ -1,5 +1,10 @@
 # Changelog
 
+
+## 2026-12-10
+
+- Sentry logs quota: the console integration now forwards only `warn` and `error` to Sentry logs. `log` and `info` lines stay in the host logs. The previous setting sent every console line, which used up the shared monthly logs allowance.
+
 ## 2026-12-09: Consolidate the user feedback platform guide into the user feedback tools guide
 
 - `user-feedback-platform-guide` (3 impressions in 90 days, average position 39) is merged into `user-feedback-tools` (24 impressions, position 25). The survivor gains a platform-differentiators section, a stage-matching table and a short evaluation exercise.

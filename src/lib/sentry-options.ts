@@ -16,6 +16,6 @@ export function sharedSentryOptions() {
     enableLogs: true,
     beforeSendLog: scrubLog,
     // Forward console output as structured logs (scrubbed by beforeSendLog).
-    integrations: [Sentry.consoleLoggingIntegration({ levels: ["log", "info", "warn", "error"] })],
+    integrations: [Sentry.consoleLoggingIntegration({ levels: ["warn", "error"] })],
   };
 }
