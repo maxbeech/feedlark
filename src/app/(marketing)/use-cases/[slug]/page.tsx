@@ -4,6 +4,10 @@ import { Check, ArrowRight } from "lucide-react";
 import { USE_CASES, getUseCase } from "@/lib/content/use-cases";
 import { LinkButton } from "@/components/ui";
 import { pageMetadata } from "@/lib/seo";
+import { getPost } from "@/lib/content/blog";
+import { COMPETITORS } from "@/lib/content/competitors";
+import { USE_CASE_GUIDES, USE_CASE_LABELS } from "@/lib/content/related";
+import { RelatedLinks } from "@/components/related-links";
 import { RoadmapMockup } from "@/components/marketing/mockups";
 import { JsonLd, breadcrumbJsonLd } from "@/components/json-ld";
 
@@ -15,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const u = getUseCase(slug);
   if (!u) return {};
-  return pageMetadata({ title: u.title, description: u.intro.slice(0, 155), path: `/use-cases/${u.slug}` });
+  return pageMetadata({ title: u.title, description: u.intro, path: `/use-cases/${u.slug}` });
 }
 
 export default async function UseCasePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -54,6 +58,16 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
             <ul className="mt-3 space-y-2 text-sm text-ink-soft">{u.wins.map((w) => <li key={w} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-spruce-600" /> {w}</li>)}</ul>
           </div>
         </div>
+
+        <RelatedLinks
+          guides={(USE_CASE_GUIDES[u.slug] ?? []).map((s) => getPost(s)).filter((p): p is NonNullable<typeof p> => !!p).slice(0, 3)}
+          guidesTitle={`Guides for ${u.audience}`}
+          links={[
+            ...USE_CASES.filter((x) => x.slug !== u.slug).map((x) => ({ href: `/use-cases/${x.slug}`, label: USE_CASE_LABELS[x.slug] ?? x.title })),
+            ...COMPETITORS.slice(0, 3).map((c) => ({ href: `/alternatives/${c.slug}`, label: `The free ${c.name} alternative` })),
+          ]}
+          linksTitle="More from Feedlark"
+        />
 
         <div className="mt-12 overflow-hidden rounded-2xl bg-ink p-8 text-center">
           <h2 className="font-display text-2xl font-semibold tracking-tightest text-white">Built for {u.audience}. Free to start.</h2>

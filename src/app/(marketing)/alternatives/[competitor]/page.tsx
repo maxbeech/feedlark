@@ -4,6 +4,9 @@ import { Check, X, ArrowRight } from "lucide-react";
 import { COMPETITORS, getCompetitor } from "@/lib/content/competitors";
 import { LinkButton } from "@/components/ui";
 import { pageMetadata } from "@/lib/seo";
+import { BLOG_POSTS, getPost } from "@/lib/content/blog";
+import { COMPETITOR_GUIDES, USE_CASE_LABELS } from "@/lib/content/related";
+import { RelatedLinks } from "@/components/related-links";
 import { JsonLd, faqJsonLd, breadcrumbJsonLd } from "@/components/json-ld";
 import { BrowserFrame, BoardMockup } from "@/components/marketing/mockups";
 
@@ -16,7 +19,8 @@ export async function generateMetadata({ params }: { params: Promise<{ competito
   const c = getCompetitor(competitor);
   if (!c) return {};
   return pageMetadata({
-    title: `The free ${c.name} alternative`,
+    // People type the plural ("featurebase alternatives" 256 impressions, "productboard alternatives" 84).
+    title: [`${c.name} alternatives: a free option, unlimited users`, `${c.name} alternatives: a free option`, `The free ${c.name} alternative`],
     description: `Feedlark is a free ${c.name} alternative: feedback boards, public roadmap and changelog with unlimited end-users and no per-user growth tax.`,
     path: `/alternatives/${c.slug}`,
   });
@@ -117,6 +121,17 @@ export default async function AlternativePage({ params }: { params: Promise<{ co
             </div>
           ))}
         </dl>
+
+        <RelatedLinks
+          guides={(COMPETITOR_GUIDES[c.slug] ?? []).map((s) => getPost(s)).filter((p): p is NonNullable<typeof p> => !!p).slice(0, 3)}
+          guidesTitle={`Guides on choosing a ${c.name} alternative`}
+          links={[
+            ...COMPETITORS.filter((x) => x.slug !== c.slug).map((x) => ({ href: `/alternatives/${x.slug}`, label: `The free ${x.name} alternative` })),
+            { href: "/use-cases/saas", label: USE_CASE_LABELS.saas },
+            { href: "/pricing", label: "Feedlark pricing" },
+          ]}
+          linksTitle="Other comparisons"
+        />
 
         <div className="mt-12 overflow-hidden rounded-2xl bg-ink p-8 text-center">
           <h2 className="font-display text-2xl font-semibold tracking-tightest text-white">Switch to a free {c.name} alternative</h2>

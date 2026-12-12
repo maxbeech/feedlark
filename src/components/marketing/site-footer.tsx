@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FeedbackButton } from "@/components/feedback-button";
 import { Logo } from "@/components/logo";
 import { PUBLIC_DEMO_PATHS } from "@/lib/utils";
+import { FOOTER_GUIDES } from "@/lib/content/related";
 
 const cols: { title: string; links: { href: string; label: string }[] }[] = [
   {
@@ -33,6 +34,7 @@ const cols: { title: string; links: { href: string; label: string }[] }[] = [
       { href: "/use-cases/agencies", label: "For agencies" },
     ],
   },
+  { title: "Guides", links: FOOTER_GUIDES },
   {
     title: "Company",
     links: [
@@ -48,7 +50,7 @@ const cols: { title: string; links: { href: string; label: string }[] }[] = [
 export function SiteFooter() {
   return (
     <footer className="border-t border-sand-200 bg-cream/60">
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 py-14 md:grid-cols-5">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 py-14 md:grid-cols-6">
         <div className="col-span-2 md:col-span-1">
           <Logo />
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink-muted">

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-11: internal links, search titles and keyword corrections
+
+Why: Search Console (90 days) shows the comparison pages ranking 35 to 70 for "<tool> alternatives" under titles that say "alternative", guides at positions 10 to 30 with no links from the pages that should send them readers, and alternatives and use-case pages that link to no guide at all.
+
+- **Related links** (`src/lib/content/related.ts`, `src/components/related-links.tsx`). Guides now link to the alternatives, use-case and demo pages that match their topic; each alternatives page links to its guides and the other comparisons; each use-case page links to its guides, the other use cases and three comparisons. The existing term-based related-guides picker keeps one slot for a guide with impressions but a position past page one. The footer gains a Guides column with the five guides that earn the most impressions.
+- **Title and snippet fitting** (`src/lib/seo.ts`). `pageMetadata` takes one string or a list of candidates, most specific first; the first that fits 60 characters with ` · Feedlark` keeps the brand, otherwise the first that fits drops it, and a snippet is cut at a word boundary instead of mid-word. Social card titles now match the page title.
+- **Alternatives titles.** "The free Canny alternative" becomes "Canny alternatives: a free option, unlimited users" (and the same for the other four), because searchers type the plural.
+- **Guide overrides** (`src/lib/content/seo-overrides.ts`). Open source roadmap tools is retitled to "Best open-source product roadmap tools: 5 compared" (651 impressions at position 10, the exact query ranks 5 with no click); free roadmap, best roadmapping, online roadmap and the three "<tool> alternatives" guides are retitled. On-page headlines are unchanged.
+- **Plan** (`docs/seo_geo_content_plan.md`, section 6). Corrects volumes, adds release notes software, and records that the indie hackers comments query is people wanting engagement bought.
+- **Proposals, not applied** (`docs/link-keyword-sweep-2026-12-11.md`). Nothing was noindexed, redirected or deleted.
+- **Tests.** `test/related-links.test.ts`: every slug is real, every guide is in a topic and links to a page beside it, every alternatives and use-case page is linked from a guide, lift guides are reachable, titles fit 60 for every competitor, overrides fit and contain no dashes.
+
 
 ## 2026-12-10
 

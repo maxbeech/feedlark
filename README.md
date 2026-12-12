@@ -44,6 +44,15 @@ walk sign up, log in, create a board, hit a Pro prompt and upgrade; each step sh
 | Billing | Stripe (env-gated — degrades to Free-only with no 500s) |
 | Email | Resend (optional — ship notifications are recorded either way) |
 
+## Internal links
+
+`src/lib/content/related.ts` maps guides to the alternatives, use-case and demo
+pages beside them (and back); `src/components/related-links.tsx` renders them.
+Adding a guide means adding its slug to a topic there (`test/related-links.test.ts`
+fails otherwise). `pageMetadata` accepts a list of title candidates and uses the
+first that fits 60 characters; per-guide search titles live in
+`src/lib/content/seo-overrides.ts`.
+
 ## Develop
 
 ```bash

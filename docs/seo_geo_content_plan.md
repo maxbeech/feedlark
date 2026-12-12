@@ -100,3 +100,31 @@ user feedback tools | 110 / medium (40) · user feedback platform | 70 / low (27
 feature request software | 30 / medium (60) · feature request tracking | 10 / medium (43) · feature request management | 10 / low (0) · feature request management software | 10 / low (0) · feature request board | 10 / medium (39) · feature request platform | 10 / high (73)
 
 *Excluded: customer feedback surveys, roadmap Excel/template terms, and pricing-software terms from the Canny URL seed (off-category).*
+
+---
+
+## 6. Corrections, 11 Dec 2026
+
+Volumes re-checked 11 Dec (Keyword Planner, US, 12-month average). Search Console is 90 days to 10 Dec 2026: the whole site has 45 clicks, 21 of them on the home page, so every figure below is small, and the plan should be read that way.
+
+**Where the plan picked badly**
+- canny alternative | 90, productboard alternative | 50 (a March spike; 20 to 40 a month since), featurebase alternative | 30, nolt alternative | 10, frill alternative | no figure. The comparison pages were titled "The free X alternative" while searchers type the plural (`featurebase alternatives` 256 impressions at position 69, `productboard alternatives` 84, `nolt alternatives` 41). Titles now lead with "X alternatives".
+- customer feedback tool | 320 (plan said 480), free roadmap tool | 70 (plan said 90), changelog tool | 110 (plan said 140), feedback widget | 70 (plan said 50 to 90), best roadmapping tools | 50, online roadmap tool | 10, open source roadmap tool | 10.
+- how to write a changelog | 10, feature request tracking | 10, customer feedback portal | 10, roadmunk alternative | 10, productboard free alternative | 10. These are fine as supporting pages; do not write more around them.
+- get free indie hackers comments | no Planner figure. The 125 impressions come from "buy indiehackers comments" and "get free indiehackers comments": people wanting engagement bought, not a feedback tool. Do not invest further (plan section 4 said "check intent"; the check is done).
+
+**Under-weighted**
+- release notes software | 170 / low (4) | Not in the plan. `release-notes-for-customers-guide` has 8 impressions; `changelog-software-compared` covers the head but does not name release notes. Worth a section, not a page.
+- changelog software | 90 / low (4), product roadmap tool | 260 (spiked to 880 in Sep, 140 now), roadmap creator | 140 / medium (34): matches `free-roadmap-creator-tools`.
+- customer feedback software | 260 / low (4): the guide has 1 impression; it is the weakest page against a good term.
+
+**What already ranks (Search Console)**
+- `/blog/open-source-roadmap-tools-compared` 651 impressions at position 10, 4 clicks. "best open-source product roadmap tool" 129 impressions at position 5 with no click: retitled to that phrase.
+- `/blog/online-roadmap-tools-compared` 548 at 16, `/blog/free-roadmap-creator-tools` 442 at 18, `/blog/best-roadmapping-tools` 602 at 31, `/blog/what-is-a-product-feedback-loop` 196 at 25.
+- `/use-cases/indie-hackers` 454 at 18 (mostly the indie hackers comments query above).
+
+**Priority order**
+1. Let the links and titles settle for six weeks, then re-read the 14 lift guides (`LIFT_POSTS` in `src/lib/content/related.ts`).
+2. Alternatives pages: they have the highest intent and the worst positions (50 to 70). Links from every guide on the topic are in place; backlinks are the next lever (a person's job).
+3. Merge or retire near-duplicate guides (proposals in `docs/link-keyword-sweep-2026-12-11.md`). No new guides.
+

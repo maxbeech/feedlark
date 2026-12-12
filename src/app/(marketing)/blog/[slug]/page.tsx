@@ -4,6 +4,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BLOG_POSTS, getPost } from "@/lib/content/blog";
 import { relatedPosts } from "@/lib/content/blog-related";
+import { linksForPost } from "@/lib/content/related";
+import { POST_SEO } from "@/lib/content/seo-overrides";
+import { RelatedLinks } from "@/components/related-links";
 import { DEFAULT_AUTHOR, DEFAULT_CATEGORY } from "@/lib/content/blog-types";
 import { LinkButton } from "@/components/ui";
 import { pageMetadata, SITE } from "@/lib/seo";
@@ -26,7 +29,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
-  return pageMetadata({ title: post.title, description: post.description, path: `/blog/${post.slug}`, image: post.image });
+  const o = POST_SEO[post.slug];
+  return pageMetadata({
+    title: o?.titles ? [...o.titles, post.title] : post.title,
+    description: o?.description ? [o.description, post.description] : post.description,
+    path: `/blog/${post.slug}`,
+    image: post.image,
+  });
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -173,6 +182,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </ul>
         </nav>
       )}
+
+      <RelatedLinks links={linksForPost(post.slug)} linksTitle="Try it and compare" className="mt-8" />
 
       {post.authorBio && (
         <p className="mt-10 border-t border-sand-200 pt-6 text-sm text-ink-muted">
