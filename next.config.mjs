@@ -30,6 +30,8 @@ const nextConfig = {
       { source: "/blog/feedback-management-software-explained", destination: "/blog/customer-feedback-management-software", permanent: true },
       // SEO content audit 2026-11-10: merged into the changelog tool guide.
       { source: "/blog/changelog-communication-guide", destination: "/blog/changelog-tool-guide", permanent: true },
+      // Indexing fix 2026-12-15: old broken-link URL that never had a page; send to the closest guide.
+      { source: "/blog/feature-request-board-what-to-include", destination: "/blog/feature-request-software-guide", permanent: true },
       // Content lifecycle 2026-12-09: the platform guide's unique material merged into the user feedback tools guide.
       { source: "/blog/user-feedback-platform-guide", destination: "/blog/user-feedback-tools", permanent: true },
     ];
