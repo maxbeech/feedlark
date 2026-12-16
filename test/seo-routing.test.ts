@@ -93,6 +93,8 @@ describe("consolidated blog redirects", () => {
       ["/blog/feedback-management-software-explained", "/blog/customer-feedback-management-software"],
       ["/blog/changelog-communication-guide", "/blog/changelog-tool-guide"],
       ["/blog/user-feedback-platform-guide", "/blog/user-feedback-tools"],
+      ["/blog/saas-feedback-management-guide", "/blog/customer-feedback-management-software"],
+      ["/blog/user-feedback-widget-guide", "/blog/feedback-widget-guide"],
     ];
     for (const [source, destination] of retired) {
       expect(redirects, source).toContainEqual(expect.objectContaining({ source, destination, permanent: true }));

@@ -34,6 +34,10 @@ const nextConfig = {
       { source: "/blog/feature-request-board-what-to-include", destination: "/blog/feature-request-software-guide", permanent: true },
       // Content lifecycle 2026-12-09: the platform guide's unique material merged into the user feedback tools guide.
       { source: "/blog/user-feedback-platform-guide", destination: "/blog/user-feedback-tools", permanent: true },
+      // Content lifecycle 2026-12-16: the SaaS management guide merged into the customer feedback management software guide.
+      { source: "/blog/saas-feedback-management-guide", destination: "/blog/customer-feedback-management-software", permanent: true },
+      // Content lifecycle 2026-12-16: the user feedback widget guide merged into the feedback widget guide.
+      { source: "/blog/user-feedback-widget-guide", destination: "/blog/feedback-widget-guide", permanent: true },
     ];
   },
   async headers() {

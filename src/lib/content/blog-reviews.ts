@@ -380,7 +380,7 @@ export const BLOG_REVIEWS: BlogPost[] = [
     title: "The best free alternative to Roadmunk in 2026",
     description:
       "Roadmunk is a solid mid-market roadmap tool with no free plan and per-editor pricing. Compare it fairly against genuinely free alternatives.",
-    date: "2026-07-05",
+    date: "2026-12-16",
     keyword: "roadmunk free alternative",
     category: "Reviews",
     author: "Feedlark Team",
@@ -391,6 +391,7 @@ export const BLOG_REVIEWS: BlogPost[] = [
       { p: "Roadmunk is a well-established roadmap tool built for mid-market product teams, known for its timeline-style roadmap views and swimlane layouts. It is a genuinely capable tool for internal planning, but it has no meaningful free plan and prices per editor, which puts it out of reach for smaller teams that just want a public roadmap and a feedback board. This guide compares Roadmunk fairly against tools that are actually free to run, without pretending Roadmunk is worse than it is at the job it was built for." },
       { h2: "What Roadmunk does well", p: "Roadmunk's strength is visual flexibility. It supports multiple roadmap formats, including timeline views, swimlanes and Kanban-style boards, which suits teams that need to present the same roadmap differently to different audiences: engineering, leadership and customers. For a mid-market product team with a dedicated planning process, that flexibility is a real advantage over lighter tools." },
       { h2: "Where Roadmunk's pricing sits", p: "Roadmunk prices per editor rather than per end-user, which is a more predictable model than tracked-user billing. It does not, however, offer a meaningful free tier for ongoing use, only a trial period to evaluate the product. For a team of five product managers, that per-editor cost adds up in the same way any per-seat enterprise tool does, and it is worth comparing directly against your expected team size before committing." },
+      { h2: "Roadmunk's plans as of December 2026", p: "Roadmunk's pricing link now redirects to Tempo's roadmap pricing page, which still titles the product Roadmunk. Billed annually, it lists Starter at $19, Business at $49 and Professional at $99 per editor per month, with a custom Enterprise tier. Included reviewers are 3, 5 and 10 respectively, and additional reviewers cost $5 a month each. The page lists no free plan, only a 14-day trial of Business-level features without API tokens. Source: [Tempo's roadmap pricing page](https://www.tempo.io/pricing/roadmaps). Vendor pricing changes, so confirm it on that page before you decide." },
       { h2: "What 'free alternative to Roadmunk' usually means", ul: [
         "A tool with no time-limited trial, that stays free indefinitely",
         "A public roadmap view, since Roadmunk's public sharing options sit on paid tiers",

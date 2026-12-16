@@ -23,7 +23,7 @@ export const COMPETITOR_GUIDES: Record<string, string[]> = {
 
 /** Guides that each use-case page should point at, best first. */
 export const USE_CASE_GUIDES: Record<string, string[]> = {
-  saas: ["saas-feedback-management-guide", "customer-feedback-management-software", "saas-customer-feedback-benchmarks-2026", "customer-feedback-app-case-study"],
+  saas: ["customer-feedback-management-software","saas-customer-feedback-benchmarks-2026", "customer-feedback-app-case-study"],
   "indie-hackers": ["get-free-indie-hackers-comments", "free-roadmap-creator-tools", "open-source-roadmap-tools-compared", "how-to-build-public-roadmap"],
   startups: ["how-to-create-a-product-roadmap", "feature-request-prioritization-framework", "best-customer-feedback-tools", "product-idea-management-guide"],
   "mobile-apps": ["in-app-user-feedback-guide", "beta-tester-feedback-guide", "feedback-widget-guide", "release-notes-for-customers-guide"],
@@ -60,7 +60,7 @@ export const TOPICS: Record<string, { posts: string[]; links: SiteLink[] }> = {
     posts: [
       "customer-feedback-tools-guide", "what-is-product-feedback", "how-to-collect-customer-feedback", "user-feedback-tools",
       "customer-feedback-management-software", "customer-feedback-platform", "customer-feedback-software-guide", "feedback-management-platform-guide",
-      "best-customer-feedback-tools", "customer-feedback-management-tools-compared", "customer-feedback-app-case-study", "saas-feedback-management-guide",
+      "best-customer-feedback-tools", "customer-feedback-management-tools-compared", "customer-feedback-app-case-study",
       "online-feedback-tool-guide", "feedback-collection-methods-2026", "feedback-management-tool-trends-2026", "saas-customer-feedback-benchmarks-2026",
     ],
     links: [
@@ -84,7 +84,7 @@ export const TOPICS: Record<string, { posts: string[]; links: SiteLink[] }> = {
   },
   widgets: {
     posts: [
-      "feedback-widget-guide", "user-feedback-widget-guide", "website-feedback-widgets-compared", "in-app-user-feedback-guide",
+      "feedback-widget-guide", "website-feedback-widgets-compared", "in-app-user-feedback-guide",
       "software-user-feedback-guide", "beta-tester-feedback-guide", "customer-feedback-portal-guide", "client-feedback-tools-for-agencies",
     ],
     links: [

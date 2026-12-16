@@ -121,10 +121,14 @@ describe("blog SEO constraints", () => {
 });
 
 describe("September feedback operations publication batch", () => {
-  it("keeps the thirteen surviving publication-week posts after the documented consolidations", () => {
+  it("keeps the eleven surviving publication-week posts after the documented consolidations", () => {
     // ea0a063 consolidated free-feedback-widget-guide into feedback-widget-guide.
-    // The redirect is independently checked in seo-routing.test.ts.
-    expect(BLOG_FEEDBACK_OPERATIONS).toHaveLength(13);
+    // 2026-12-16 lifecycle pass: saas-feedback-management-guide and user-feedback-widget-guide
+    // were merged into customer-feedback-management-software and feedback-widget-guide.
+    // The redirects are independently checked in seo-routing.test.ts.
+    expect(BLOG_FEEDBACK_OPERATIONS).toHaveLength(11);
+    expect(BLOG_FEEDBACK_OPERATIONS.some(post => post.slug === "saas-feedback-management-guide")).toBe(false);
+    expect(BLOG_FEEDBACK_OPERATIONS.some(post => post.slug === "user-feedback-widget-guide")).toBe(false);
     // 2026-11-10 audit: changelog-communication-guide merged into changelog-tool-guide.
     expect(BLOG_FEEDBACK_OPERATIONS.some(post => post.slug === "changelog-communication-guide")).toBe(false);
     expect(BLOG_FEEDBACK_OPERATIONS.some(post => post.slug === "feedback-widget-guide")).toBe(true);

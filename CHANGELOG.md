@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-16: consolidate two guides, refresh the Roadmunk comparison
+
+Why: the content inventory's 90-day Search Console pass marked two guides with a CONSOLIDATE verdict. Each had a few impressions and overlapped a stronger page on the same topic. The Roadmunk comparison was flagged REFRESH at position 23 with 61 impressions.
+
+- **SaaS feedback management guide merged** into `customer-feedback-management-software`. The survivor gains a "Capturing feedback from customer-facing teams" section with the cross-team capture points. The old URL 301s to the survivor (`next.config.mjs`). The guide is removed from `src/lib/content/blog-feedback-operations.ts`, and related-link lists point at the survivor.
+- **User feedback widget guide merged** into `feedback-widget-guide`. The survivor's placement paragraph gains the prompt-wording guidance. The old URL 301s to the survivor. Related-link lists updated.
+- **Roadmunk comparison refreshed** (`src/lib/content/blog-reviews.ts`). Adds a section with the vendor's current plans (Starter $19, Business $49, Professional $99 per editor per month, billed annually; 14-day trial; no free plan), sourced to Tempo's roadmap pricing page. Visible date moved to 2026-12-16 because the content changed.
+- **Tests.** `test/seo-routing.test.ts` covers both new 301s. `test/content.test.ts` expects eleven surviving publication-week posts.
+
 ## 2026-12-11: internal links, search titles and keyword corrections
 
 Why: Search Console (90 days) shows the comparison pages ranking 35 to 70 for "<tool> alternatives" under titles that say "alternative", guides at positions 10 to 30 with no links from the pages that should send them readers, and alternatives and use-case pages that link to no guide at all.
