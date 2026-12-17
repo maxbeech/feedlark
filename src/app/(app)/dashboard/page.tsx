@@ -8,15 +8,17 @@ import { LinkButton, Card, Badge } from "@/components/ui";
 import { absoluteUrl } from "@/lib/utils";
 import { buildAnalyticsIdentity } from "@/lib/analytics-identity";
 import { SignupTracker } from "@/components/analytics/signup-tracker";
+import { EmailConfirmedTracker } from "@/components/analytics/email-confirmed-tracker";
 import { BoardCreatedTracker } from "@/components/dashboard/board-created-tracker";
 
 export default async function DashboardHome({
   searchParams,
 }: {
-  searchParams: Promise<{ welcome?: string; created?: string }>;
+  searchParams: Promise<{ welcome?: string; created?: string; email_confirmed?: string }>;
 }) {
   const { user, workspace } = await requireWorkspaceContext();
-  const { welcome, created } = await searchParams;
+  const { welcome, created, email_confirmed } = await searchParams;
+  const identity = buildAnalyticsIdentity(user.id, workspace.plan);
   const boards = await db
     .select()
     .from(schema.boards)
@@ -27,8 +29,9 @@ export default async function DashboardHome({
 
   return (
     <div>
-      {(welcome === "email" || welcome === "invite") && <SignupTracker fire method={welcome} identity={buildAnalyticsIdentity(user.id, workspace.plan)} />}
-      <BoardCreatedTracker fire={created === "1"} />
+      {(welcome === "email" || welcome === "invite") && <SignupTracker fire method={welcome} identity={identity} />}
+      <EmailConfirmedTracker fire={email_confirmed === "1"} identity={identity} />
+      <BoardCreatedTracker fire={created === "1"} identity={identity} />
       <div className="flex items-center justify-between">
         <div>
           <h1 className="font-display text-2xl font-semibold tracking-tightest text-ink">Boards</h1>

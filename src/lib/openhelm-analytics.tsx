@@ -120,13 +120,30 @@ export function identify({ userRef, plan }: { userRef: string; plan: AnalyticsPl
   return true;
 }
 
+/**
+ * One page_path per resolved URL: the path, then at most one query string.
+ *
+ * GA4 reported `/dashboard?created=1?created=1` beside the single-query form,
+ * so a second `?` (a query that was appended to an already-queried URL) reached
+ * the tag. Everything after the first query's own `?` is dropped, so the
+ * query a funnel reads (`?created=1`, `?welcome=`) is always the one that was
+ * meant. Pure, so the rule is pinned by test/page-path.test.ts.
+ */
+export function canonicalPagePath(url: string): string {
+  const q = url.indexOf("?");
+  if (q === -1) return url;
+  const path = url.slice(0, q);
+  const query = url.slice(q + 1).split("?")[0];
+  return query ? `${path}?${query}` : path;
+}
+
 /** Send a page_view for one resolved URL. Exported for tests and for products
  *  that route outside the App Router (a modal treated as a page, say). */
 export function trackPageView(url: string): boolean {
   if (!analyticsEnabled) return false;
   if (typeof window === "undefined") return false;
   pushCommand("event", "page_view", {
-    page_path: url,
+    page_path: canonicalPagePath(url),
     page_location: window.location.href,
     page_title: document.title,
   });
@@ -195,7 +212,7 @@ gtag('config', '${MEASUREMENT_ID}', { send_page_view: false });`}
       </Script>
       <Suspense fallback={null}>
         <PageViews />
-        <ActiveReturnTracker measurementId={MEASUREMENT_ID} />
+        <ActiveReturnTracker measurementId={MEASUREMENT_ID} consentStorageKey="fl_analytics_consent" />
       </Suspense>
     </>
   );

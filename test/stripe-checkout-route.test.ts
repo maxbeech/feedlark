@@ -21,6 +21,7 @@ vi.mock("@/lib/db", () => ({
   db: { update: () => ({ set: () => ({ where: async () => undefined }) }) },
 }));
 vi.mock("@/lib/auth/session", () => ({ getCurrentUser: async () => state.user }));
+vi.mock("@/lib/capture", () => ({ captureServerError, captureServerMessage }));
 vi.mock("@/lib/data/team", () => ({
   getActiveWorkspaceForUser: async () => ({ id: "ws_1", stripeCustomerId: "cus_1" }),
   seatUsage: async () => ({ members: 2, invites: 0, used: 2 }),
@@ -28,9 +29,16 @@ vi.mock("@/lib/data/team", () => ({
 
 import { POST } from "@/app/api/stripe/checkout/route";
 
+const { captureServerError, captureServerMessage } = vi.hoisted(() => ({
+  captureServerError: vi.fn(),
+  captureServerMessage: vi.fn(),
+}));
+
 const location = (res: Response) => new URL(res.headers.get("location")!);
 
 beforeEach(() => {
+  captureServerError.mockClear();
+  captureServerMessage.mockClear();
   state.enabled = true;
   state.user = { id: "usr_1", email: "a@example.com" };
   state.list = vi.fn().mockResolvedValue({ data: [] });
@@ -84,5 +92,40 @@ describe("POST /api/stripe/checkout", () => {
     const res = await POST();
     spy.mockRestore();
     expect(res.headers.get("location")).not.toContain("secret");
+  });
+});
+
+describe("POST /api/stripe/checkout failure capture", () => {
+  it("sends a Stripe refusal to Sentry with its exception", async () => {
+    const boom = new Error("Stripe is down");
+    state.create.mockRejectedValue(boom);
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    await POST();
+    spy.mockRestore();
+    expect(captureServerError).toHaveBeenCalledWith(boom, { scope: "stripe-checkout" });
+  });
+
+  it("reports billing being off to Sentry, so a dead checkout button is visible", async () => {
+    state.enabled = false;
+    await POST();
+    expect(captureServerMessage).toHaveBeenCalledWith(
+      "Checkout refused: billing is not configured",
+      { scope: "stripe-checkout", reason: "billing_unconfigured" },
+    );
+  });
+
+  it("reports a session with no URL to Sentry", async () => {
+    state.create.mockResolvedValue({ url: null });
+    await POST();
+    expect(captureServerMessage).toHaveBeenCalledWith(
+      "Stripe returned a Checkout session with no URL",
+      { scope: "stripe-checkout", reason: "missing_checkout_url" },
+    );
+  });
+
+  it("reports nothing when a checkout starts normally", async () => {
+    await POST();
+    expect(captureServerMessage).not.toHaveBeenCalled();
+    expect(captureServerError).not.toHaveBeenCalled();
   });
 });

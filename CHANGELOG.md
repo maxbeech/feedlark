@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-17: Funnel tracking gaps: page paths, email confirmation, active return
+
+- **One query per page path.** `page_view` sends `canonicalPagePath(url)`, which drops a doubled `?` (GA4 showed `/dashboard?created=1?created=1`). Root cause in the browser was not reproduced locally; the normalisation is pinned by `test/page-path-and-confirm.test.ts`.
+- **Email confirmation is a measured step.** `/api/auth/verify` redirects to `/dashboard?email_confirmed=1`, and `EmailConfirmedTracker` sends `email_confirmed` once per user ref (consent-gated, with the user properties). Previously the confirmed landing had no marker.
+- **Active return.** The canonical `active-return-v1` tracker (`src/lib/analytics-return*.ts`, `src/lib/active-return-tracker.tsx`) is mounted beside `<PageViews />` and is gated on `fl_analytics_consent`.
+- **Enhanced measurement off.** Google's automatic page changes, forms, site search, outbound clicks, downloads, scrolls and video are disabled on the web stream; page views are sent only by the app.
+- **Tests.** `test/page-path-and-confirm.test.ts`: normalisation, the confirmed landing marker, the verify redirect (valid and invalid token) and a pinned user-ref vector.
 ## 2026-12-16: consolidate two guides, refresh the Roadmunk comparison
 
 Why: the content inventory's 90-day Search Console pass marked two guides with a CONSOLIDATE verdict. Each had a few impressions and overlapped a stronger page on the same topic. The Roadmunk comparison was flagged REFRESH at position 23 with 61 impressions.

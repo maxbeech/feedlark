@@ -8,7 +8,7 @@ import { removeCustomDomain } from "@/lib/custom-domains";
 import { guardStripeEvent } from "../../../../lib/gate";
 import { configFromEnv, trackEvent } from "@/lib/openhelm-analytics-mp";
 import { EVENTS, subscriptionCanceledParams } from "@/lib/analytics-events";
-import { captureServerError } from "@/lib/capture";
+import { captureServerError, captureServerMessage } from "@/lib/capture";
 
 /** True if a subscription actually carries our Pro price (not just any product). */
 function hasProPrice(sub: Stripe.Subscription): boolean {
@@ -71,11 +71,23 @@ async function downgradeToFree(t: Target, reason: "canceled" | "payment_failed" 
     // safely (sent:false, reason:"not_configured") if GA_API_SECRET is unset,
     // never throws into the webhook response.
     const cfg = configFromEnv();
+    // Never awaited: the webhook must answer Stripe even if analytics is slow.
+    // An unsent event is reported to Sentry, because nothing else would notice it.
     void trackEvent(
       { ...cfg, clientId: `workspace:${ws.id}` },
       EVENTS.SUBSCRIPTION_CANCELED,
       subscriptionCanceledParams(ws.id),
-    ).catch(() => {});
+    )
+      .then((result) => {
+        if (!result.sent && result.reason !== "not_configured") {
+          captureServerMessage("subscription_canceled was not delivered to Google Analytics", {
+            scope: "stripe-webhook",
+            analyticsReason: result.reason,
+            workspaceId: ws.id,
+          });
+        }
+      })
+      .catch((error) => captureServerError(error, { scope: "stripe-webhook-analytics" }));
   }
 }
 

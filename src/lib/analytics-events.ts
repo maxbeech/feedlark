@@ -19,6 +19,8 @@
 export const EVENTS = {
   /** A new account finished signup (verified immediately, or sent to confirm-email). */
   SIGN_UP: "sign_up",
+  /** The signup confirmation link was opened and the email address verified. */
+  EMAIL_CONFIRMED: "email_confirmed",
   /** Signup was submitted and refused; carries a short `reason` code. */
   SIGN_UP_FAILED: "sign_up_failed",
   /** An existing user logged in. */
@@ -57,6 +59,22 @@ export type EventName = (typeof EVENTS)[keyof typeof EVENTS];
 
 export function signUpParams(method: "email" | "invite"): Record<string, unknown> {
   return { method };
+}
+
+/**
+ * Query flag the confirm-email link adds to the dashboard redirect. Without it
+ * the confirmed landing is a bare /dashboard, indistinguishable from any visit,
+ * so confirmed-to-first-board could only be inferred.
+ */
+export const EMAIL_CONFIRMED_PARAM = "email_confirmed";
+
+/** Where /api/auth/verify lands after a successful confirmation. */
+export function emailConfirmedLandingPath(): string {
+  return withMarker("/dashboard", EMAIL_CONFIRMED_PARAM, "1");
+}
+
+export function emailConfirmedParams(): Record<string, unknown> {
+  return { method: "email" };
 }
 
 export function boardCreatedParams(isPrivate: boolean): Record<string, unknown> {

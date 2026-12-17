@@ -5,7 +5,7 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { getActiveWorkspaceForUser, seatUsage } from "@/lib/data/team";
 import { getStripe, stripeEnabled, PRICE_PRO } from "@/lib/stripe";
 import { absoluteUrl } from "@/lib/utils";
-import { captureServerError } from "@/lib/capture";
+import { captureServerError, captureServerMessage } from "@/lib/capture";
 
 /**
  * Send the buyer back to settings marked as failed. A form POST has no client
@@ -17,7 +17,10 @@ const failed = (reason: string) =>
 
 export async function POST() {
   const stripe = getStripe();
-  if (!stripeEnabled || !stripe) return failed("billing_unconfigured");
+  if (!stripe || !stripeEnabled) {
+    captureServerMessage("Checkout refused: billing is not configured", { scope: "stripe-checkout", reason: "billing_unconfigured" });
+    return failed("billing_unconfigured");
+  }
   const user = await getCurrentUser();
   if (!user) return NextResponse.redirect(absoluteUrl("/login"), 303);
   const ws = await getActiveWorkspaceForUser(user.id);
@@ -70,7 +73,10 @@ export async function POST() {
       success_url: absoluteUrl("/dashboard/settings?upgraded=1&session_id={CHECKOUT_SESSION_ID}"),
       cancel_url: absoluteUrl("/dashboard/settings?checkout=cancelled"),
     });
-    if (!session.url) return failed("missing_checkout_url");
+    if (!session.url) {
+      captureServerMessage("Stripe returned a Checkout session with no URL", { scope: "stripe-checkout", reason: "missing_checkout_url" });
+      return failed("missing_checkout_url");
+    }
     return NextResponse.redirect(session.url, 303);
   } catch (error) {
     console.error("[stripe/checkout] could not start checkout", error);

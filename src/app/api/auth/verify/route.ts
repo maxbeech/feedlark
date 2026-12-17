@@ -4,8 +4,13 @@ import { eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { authSecret, setSessionCookie } from "@/lib/auth/session";
 import { absoluteUrl } from "@/lib/utils";
+import { emailConfirmedLandingPath } from "@/lib/analytics-events";
 
-/** Confirm an email from the signup link, then log the user in. */
+/**
+ * Confirm an email from the signup link, then log the user in.
+ * On success the redirect carries `?email_confirmed=1`, which the dashboard's
+ * EmailConfirmedTracker reports as `email_confirmed` (the confirmed step).
+ */
 export async function GET(req: Request) {
   const token = new URL(req.url).searchParams.get("token") ?? "";
   let uid: string;
@@ -24,5 +29,5 @@ export async function GET(req: Request) {
     await db.update(schema.users).set({ emailVerified: true }).where(eq(schema.users.id, uid));
   }
   await setSessionCookie(uid);
-  return NextResponse.redirect(absoluteUrl("/dashboard"), 303);
+  return NextResponse.redirect(absoluteUrl(emailConfirmedLandingPath()), 303);
 }

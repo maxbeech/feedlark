@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { identify, track } from "@/lib/openhelm-analytics";
+import { trackAs } from "@/lib/analytics-consent";
 import { EVENTS, purchaseParams, type AnalyticsIdentity } from "@/lib/analytics-events";
 
 /**
@@ -11,7 +11,10 @@ import { EVENTS, purchaseParams, type AnalyticsIdentity } from "@/lib/analytics-
  * param alone, which a user could type into the URL bar themselves.
  *
  * The user is identified as `paid` first, so the purchase itself already
- * carries `oh_plan=paid` (the layout above may have rendered before the upgrade).
+ * carries `oh_plan=paid`. The layout's SessionAnalytics renders the workspace
+ * as it was before the upgrade and its effect runs after this one, so it would
+ * overwrite `paid` with `free`. Deferring to a timer lets it run after that
+ * effect, so `paid` is the last value set.
  *
  * De-duped on sessionId via sessionStorage: a refresh of the same
  * `?upgraded=1&session_id=...` URL (or the back button) must not double-count
@@ -41,8 +44,11 @@ export function PurchaseTracker({
       /* sessionStorage unavailable (private mode) — fall through and track once per mount */
     }
     sent.current = true;
-    identify(identity);
-    track(EVENTS.PURCHASE, purchaseParams(sessionId, priceMonthly, seats));
+    // Not cleared on unmount: the sessionStorage key above is already set, so a
+    // cancelled timer would drop this purchase for good.
+    window.setTimeout(() => {
+      trackAs(identity, EVENTS.PURCHASE, purchaseParams(sessionId, priceMonthly, seats));
+    }, 0);
   }, [fire, identity, sessionId, priceMonthly, seats]);
   return null;
 }

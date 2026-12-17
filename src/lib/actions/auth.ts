@@ -111,7 +111,15 @@ export async function signupAction(_prev: ActionResult, formData: FormData): Pro
     redirect(`/dashboard?welcome=${joined ? "invite" : "email"}`);
   }
   // Unverified: send the confirmation email and ask them to check their inbox.
-  await sendVerificationEmail(userId, email);
+  // The account already exists here, so a mail failure is returned to the form
+  // as a refused signup. Without this the button would sit on "Please wait"
+  // with no step for the user to take and no event for us to see.
+  try {
+    await sendVerificationEmail(userId, email);
+  } catch (error) {
+    captureServerError(error, { scope: "signup-verification-email" });
+    return { error: "We couldn't send your confirmation email. Please try again in a few minutes.", reason: "verification_email_failed" };
+  }
   await rememberPendingSignup(userId, email);
   redirect("/check-email");
 }

@@ -7,6 +7,8 @@ const state = vi.hoisted(() => ({
   allowed: true,
   user: null as { id: string; passwordHash: string; emailVerified: boolean } | null,
   passwordOk: true,
+  sendEmail: vi.fn(),
+  captureServerError: vi.fn(),
 }));
 
 class Redirect extends Error {
@@ -23,7 +25,11 @@ vi.mock("next/navigation", () => ({
 vi.mock("next/headers", () => ({ cookies: async () => ({ set: vi.fn(), get: vi.fn(), delete: vi.fn() }) }));
 vi.mock("@/lib/db", () => ({
   schema: { users: { id: "id", email: "email" } },
-  db: { select: () => ({ from: () => ({ where: () => ({ limit: async () => (state.user ? [state.user] : []) }) }) }) },
+  db: {
+    select: () => ({ from: () => ({ where: () => ({ limit: async () => (state.user ? [state.user] : []) }) }) }),
+    insert: () => ({ values: async () => undefined }),
+    update: () => ({ set: () => ({ where: async () => undefined }) }),
+  },
 }));
 vi.mock("@/lib/ratelimit", () => ({ checkRateLimit: async () => state.allowed, clientIp: async () => "1.2.3.4" }));
 vi.mock("@/lib/auth/password", () => ({ hashPassword: async () => "hash", verifyAgainst: async () => state.passwordOk }));
@@ -35,7 +41,9 @@ vi.mock("@/lib/auth/session", () => ({
 vi.mock("@/lib/data/workspace", () => ({ createWorkspaceForUser: vi.fn() }));
 vi.mock("@/lib/data/team", () => ({ ACTIVE_WS_COOKIE: "fl_ws", seatUsage: vi.fn() }));
 vi.mock("@/lib/stripe-seats", () => ({ syncSeatQuantity: vi.fn() }));
-vi.mock("@/lib/email", () => ({ sendEmail: vi.fn(), emailConfigured: false }));
+// Email is configured, so an unverified signup has to confirm by mail.
+vi.mock("@/lib/email", () => ({ sendEmail: (...args: unknown[]) => state.sendEmail(...args), emailConfigured: true }));
+vi.mock("@/lib/capture", () => ({ captureServerError: (...args: unknown[]) => state.captureServerError(...args) }));
 
 import { loginAction, signupAction } from "@/lib/actions/auth";
 
@@ -49,6 +57,8 @@ beforeEach(() => {
   state.allowed = true;
   state.user = null;
   state.passwordOk = true;
+  state.sendEmail = vi.fn().mockResolvedValue(undefined);
+  state.captureServerError = vi.fn();
 });
 
 describe("loginAction failure reasons", () => {
@@ -100,5 +110,24 @@ describe("signupAction failure reasons", () => {
   it("names an email that already has an account", async () => {
     state.user = { id: "usr_1", passwordHash: "h", emailVerified: true };
     expect(await signupAction({}, form({ email: "a@example.com", password: "longenough" }))).toMatchObject({ reason: "email_taken" });
+  });
+
+  it("sends an unverified signup to confirm by email", async () => {
+    await expect(signupAction({}, form({ email: "new@example.com", password: "longenough" }))).rejects.toMatchObject({
+      url: "/check-email",
+    });
+    expect(state.sendEmail).toHaveBeenCalledWith(expect.objectContaining({ to: "new@example.com" }));
+  });
+
+  it("refuses the signup with a reason when the confirmation email cannot be sent, instead of leaving the form pending", async () => {
+    const boom = new Error("mail provider 503");
+    state.sendEmail = vi.fn().mockRejectedValue(boom);
+    const result = await signupAction({}, form({ email: "new@example.com", password: "longenough" }));
+
+    expect(result).toEqual({
+      error: "We couldn't send your confirmation email. Please try again in a few minutes.",
+      reason: "verification_email_failed",
+    });
+    expect(state.captureServerError).toHaveBeenCalledWith(boom, { scope: "signup-verification-email" });
   });
 });

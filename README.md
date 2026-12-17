@@ -17,7 +17,13 @@ posts and votes on the free plan**. We never charge per voter; optional Pro is a
 GA4 via `src/lib/openhelm-analytics.tsx` (copied from the shared `openhelm-analytics` service; unset
 `NEXT_PUBLIC_GA_MEASUREMENT_ID` means no script and no events). Event names, failure reasons and the
 `oh_user_ref` / `oh_plan` user properties live in `src/lib/analytics-events.ts` and
-`src/lib/analytics-identity.ts`. To check a change, open GA DebugView on a build with the id set and
+`src/lib/analytics-identity.ts`. The user properties are sent only after consent: `src/lib/analytics-consent.ts`
+reads the `fl_analytics_consent` key, and nothing sets it yet, so until a consent surface calls
+`setAnalyticsConsent(true)` no user properties go out (events still do). Journey events that fire on a page load
+take the identity as a prop so the properties are set before the event. `email_confirmed` fires on the dashboard
+landing from `/api/auth/verify` (`?email_confirmed=1`). Active return (`oh_first_visit`, `oh_active_return`) runs
+from the canonical tracker in `src/lib/active-return-tracker.tsx`, gated on the same consent key. The test-user
+marker (`oh_is_test`) is not sent: feedlark's auth has no `is_test` metadata yet. To check a change, open GA DebugView on a build with the id set and
 walk sign up, log in, create a board, hit a Pro prompt and upgrade; each step should show its event and no
 `*_failed` sibling.
 

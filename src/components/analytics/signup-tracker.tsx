@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { identify, track } from "@/lib/openhelm-analytics";
+import { trackAs } from "@/lib/analytics-consent";
 import { EVENTS, signUpParams, type AnalyticsIdentity } from "@/lib/analytics-events";
 import { firstTime } from "@/lib/analytics-once";
 
@@ -15,9 +15,9 @@ import { firstTime } from "@/lib/analytics-once";
  *  - email verification required  -> redirected to /check-email (fire: true)
  *  - verification skipped/invited -> redirected to /dashboard?welcome=1
  *
- * `identity` is the new user's one-way ref, set before the event so `sign_up`
- * already carries `oh_user_ref`. A user signs up once, so the event is
- * remembered per ref and a reload of the landing page does not repeat it.
+ * `identity` is the new user's one-way ref, set (with consent) before the event
+ * so `sign_up` already carries `oh_user_ref`. A user signs up once, so the event
+ * is remembered per ref and a reload of the landing page does not repeat it.
  */
 export function SignupTracker({
   fire,
@@ -33,8 +33,7 @@ export function SignupTracker({
     if (!fire || sent.current) return;
     sent.current = true;
     if (identity && !firstTime("local", `fl_signup_tracked:${identity.userRef}`)) return;
-    if (identity) identify(identity);
-    track(EVENTS.SIGN_UP, signUpParams(method));
+    trackAs(identity, EVENTS.SIGN_UP, signUpParams(method));
   }, [fire, method, identity]);
   return null;
 }

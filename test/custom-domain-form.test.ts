@@ -27,6 +27,13 @@ describe("CustomDomainForm (upstream DNS hint + journey analytics)", () => {
     expect(html).not.toContain("customDomain");
   });
 
+  it("hands the signed-in identity to the paywall event so it carries the user's properties", () => {
+    tracked.length = 0;
+    const identity = { userRef: "12b9377cbe7e5c94", plan: "free" as const };
+    renderToStaticMarkup(createElement(CustomDomainForm, { ...base, isPro: false, identity }));
+    expect(tracked).toEqual([{ name: EVENTS.PAYWALL_SHOWN, params: { feature: "custom_domain" }, identity }]);
+  });
+
   it("does not fire the paywall event for Pro and still shows the DNS record for a saved domain", () => {
     tracked.length = 0;
     const html = renderToStaticMarkup(
