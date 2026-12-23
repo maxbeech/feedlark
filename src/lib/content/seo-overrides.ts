@@ -35,7 +35,6 @@ export const POST_SEO: Record<string, PostSeo> = {
   "featurebase-alternatives": { titles: ["Featurebase alternatives: the best options in 2026", "The best Featurebase alternatives in 2026"] },
   "productboard-alternatives": { titles: ["Productboard alternatives: the best options in 2026", "The best Productboard alternatives in 2026"] },
   // Titles over 49 characters lose the brand suffix; these fit with it.
-  "product-roadmap-tool-guide": { titles: ["Product roadmap tool: what it does and how to pick"] },
   "roadmap-planning-software-guide": { titles: ["Roadmap planning software: a buyer's guide"] },
   "roadmap-software-free-buyers-guide": { titles: ["Free roadmap software: what is actually free in 2026"] },
 };

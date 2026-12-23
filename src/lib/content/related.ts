@@ -38,7 +38,7 @@ export const TOPICS: Record<string, { posts: string[]; links: SiteLink[] }> = {
       "how-to-create-a-product-roadmap", "roadmap-software-free-buyers-guide", "roadmunk-free-alternative", "best-roadmapping-tools",
       "roadmap-project-management-guide", "product-development-roadmap-explained", "feature-roadmap-guide", "roadmap-planning-software-guide",
       "online-roadmap-tools-compared", "free-roadmap-creator-tools", "open-source-roadmap-tools-compared", "product-roadmap-trends-2026",
-      "what-is-a-product-roadmap", "product-roadmap-examples", "product-roadmap-tool-guide", "productboard-alternatives", "productboard-free-alternative",
+      "what-is-a-product-roadmap", "product-roadmap-examples", "productboard-alternatives", "productboard-free-alternative",
     ],
     links: [
       { href: PUBLIC_DEMO_PATHS.roadmap, label: "See Feedlark's own public roadmap" },

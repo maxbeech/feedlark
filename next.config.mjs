@@ -36,6 +36,8 @@ const nextConfig = {
       { source: "/blog/user-feedback-platform-guide", destination: "/blog/user-feedback-tools", permanent: true },
       // Content lifecycle 2026-12-16: the SaaS management guide merged into the customer feedback management software guide.
       { source: "/blog/saas-feedback-management-guide", destination: "/blog/customer-feedback-management-software", permanent: true },
+      // Content lifecycle 2026-12-23: the product roadmap tool guide merged into the product roadmap software guide.
+      { source: "/blog/product-roadmap-tool-guide", destination: "/blog/product-roadmap-software-guide", permanent: true },
       // Content lifecycle 2026-12-16: the user feedback widget guide merged into the feedback widget guide.
       { source: "/blog/user-feedback-widget-guide", destination: "/blog/feedback-widget-guide", permanent: true },
     ];

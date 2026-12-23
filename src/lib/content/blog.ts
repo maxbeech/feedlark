@@ -20,7 +20,6 @@ import { BLOG_CONTENT_GAP_FILLERS } from "./blog-content-gap-fillers";
 import { BLOG_CHANGELOG_MANAGEMENT } from "./blog-changelog-management";
 import { BLOG_BENCHMARKS } from "./blog-benchmarks";
 import { BLOG_WORKFLOW_GUIDES } from "./blog-workflow-guides";
-import { BLOG_PRODUCT_ROADMAP_TOOL } from "./blog-product-roadmap-tool";
 import { BLOG_FEEDBACK_OPERATIONS } from "./blog-feedback-operations";
 import { BLOG_INDIE_HACKERS_COMMENTS } from "./blog-indie-hackers-comments";
 
@@ -42,7 +41,6 @@ export const BLOG_POSTS: BlogPost[] = [
   ...BLOG_CHANGELOG_MANAGEMENT,
   ...BLOG_BENCHMARKS,
   ...BLOG_WORKFLOW_GUIDES,
-  ...BLOG_PRODUCT_ROADMAP_TOOL,
   ...BLOG_FEEDBACK_OPERATIONS,
   ...BLOG_INDIE_HACKERS_COMMENTS,
 ];

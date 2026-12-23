@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-23: consolidate the product roadmap tool guide, refresh roadmap guide pair
+
+Why: the weekly content lifecycle pass (Search Console, 90 days to 22 Dec) marked `product-roadmap-tool-guide` CONSOLIDATE: 2 impressions at position 49.5, on the same intent as `product-roadmap-software-guide`.
+
+- **Guide merged** into `product-roadmap-software-guide`. The survivor gains the "Three broad types of roadmap software" comparison table, the one unique section of the loser. The loser's source file `src/lib/content/blog-product-roadmap-tool.ts` is deleted and removed from `blog.ts`, its SEO override and the related-link topic list in `related.ts`.
+- **301** `/blog/product-roadmap-tool-guide` to `/blog/product-roadmap-software-guide` (`next.config.mjs`), covered by `test/seo-routing.test.ts`.
+- **Not changed:** visible dates of the survivor. The merge adds one table, not a rewrite.
+
 ## 2026-12-17: Funnel tracking gaps: page paths, email confirmation, active return
 
 - **One query per page path.** `page_view` sends `canonicalPagePath(url)`, which drops a doubled `?` (GA4 showed `/dashboard?created=1?created=1`). Root cause in the browser was not reproduced locally; the normalisation is pinned by `test/page-path-and-confirm.test.ts`.
