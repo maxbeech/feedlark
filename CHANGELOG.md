@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25: Sentry noise
+
+- A syntax error from a string that something injected and evaluated is no longer filed. The rules live in `lib/sentry-client-noise.ts`, the copy every product shares (canonical source in `_services`).
+
 ## 2026-12-23: consolidate the product roadmap tool guide, refresh roadmap guide pair
 
 Why: the weekly content lifecycle pass (Search Console, 90 days to 22 Dec) marked `product-roadmap-tool-guide` CONSOLIDATE: 2 impressions at position 49.5, on the same intent as `product-roadmap-software-guide`.

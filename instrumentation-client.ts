@@ -1,5 +1,6 @@
 import * as Sentry from "@sentry/nextjs";
 import { sharedSentryOptions } from "@/lib/sentry-options";
+import { dropClientNoise } from "@/lib/sentry-client-noise";
 
 /**
  * Browser error reporting. The feedback integration backs our own
@@ -13,6 +14,8 @@ if (dsn) {
   Sentry.init({
     dsn,
     ...shared,
+    // Errors raised by software we do not ship (lib/sentry-client-noise.ts).
+    beforeSend: dropClientNoise(shared.beforeSend),
     // Requests go through our tunnel route. A feedback screenshot is sent as a
     // raw ArrayBuffer with no Content-Type, which the tunnel would receive as an
     // empty body; see getsentry/sentry-javascript#16112.
