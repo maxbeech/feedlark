@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-26: login offers a new confirmation link
+
+Why: in the 28 days to 25 Dec 2026, 22 people signed up and none reached the dashboard from a confirmation link. Login visits rose from 5 to 15 in the same windows. An unconfirmed account that tried to log in got "Please confirm your email first. Check your inbox for the link." and nothing else. The login form had no resend control and no link to the confirm page.
+
+- **Resend beside the login error** (`src/components/auth-form.tsx`). When the password is right and the account is unconfirmed, the form shows "Didn't get the link? Send a new one." with the existing resend control. The control is a sibling of the login form, not nested in it.
+- **The address is returned only after the password matches** (`src/lib/actions/auth.ts`). `loginAction` adds `email` to the `email_unverified` result. A wrong password still returns only "Invalid email or password.", so the account is not revealed.
+- **Not changed.** Confirmation email delivery. The sending domain and DMARC are a platform setting, and the open Task for it is unchanged.
+- **Tests.** `test/login-unverified-resend.test.ts`: the email comes back with a right password and not with a wrong one; a confirmed account still logs in. `test/auth-form-resend.test.tsx`: the resend control renders only after an unconfirmed login with an address, and the two forms are not nested.
+- **TO STILL TEST (live):** sign up with a new address, do not confirm, then log in on https://www.feedlark.com/login with the right password. The "Send a new one" control should appear and send mail. Not run: it would create a real account and send a real email.
+
 ## 2026-12-17: Funnel tracking gaps: page paths, email confirmation, active return
 
 - **One query per page path.** `page_view` sends `canonicalPagePath(url)`, which drops a doubled `?` (GA4 showed `/dashboard?created=1?created=1`). Root cause in the browser was not reproduced locally; the normalisation is pinned by `test/page-path-and-confirm.test.ts`.

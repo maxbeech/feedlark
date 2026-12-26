@@ -27,6 +27,10 @@ marker (`oh_is_test`) is not sent: feedlark's auth has no `is_test` metadata yet
 walk sign up, log in, create a board, hit a Pro prompt and upgrade; each step should show its event and no
 `*_failed` sibling.
 
+Logging in to an account that has not confirmed its email, with the right password, shows the confirmation error
+beside a "Send a new one" control (`src/components/auth-form.tsx`). `loginAction` returns the address only after the
+password matches, so a wrong password reveals nothing about the account.
+
 ## The copy-better thesis
 
 - **Proven** (replicated): public feedback boards, upvoting, comments, status-driven roadmap, changelog + widget.
