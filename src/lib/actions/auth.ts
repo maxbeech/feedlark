@@ -61,7 +61,9 @@ const signupSchema = z.object({
 });
 
 /** `reason` is a short code for analytics (see failureReason), never shown to the user. */
-export type ActionResult = { error?: string; reason?: string };
+// `needsVerification` and `email` are set only when the password was right and the
+// account is unconfirmed, so the form can offer the resend control for that address.
+export type ActionResult = { error?: string; reason?: string; needsVerification?: boolean; email?: string };
 
 export async function signupAction(_prev: ActionResult, formData: FormData): Promise<ActionResult> {
   if (!(await checkRateLimit("signup", await clientIp()))) {
@@ -129,7 +131,7 @@ const loginSchema = z.object({
   password: z.string().min(1, "Enter your password"),
 });
 
-export type LoginResult = { error?: string; needsVerification?: boolean; reason?: string };
+export type LoginResult = { error?: string; needsVerification?: boolean; reason?: string; email?: string };
 
 export async function loginAction(_prev: LoginResult, formData: FormData): Promise<LoginResult> {
   const parsed = loginSchema.safeParse({ email: formData.get("email"), password: formData.get("password") });
@@ -146,7 +148,9 @@ export async function loginAction(_prev: LoginResult, formData: FormData): Promi
   if (!user || !ok) return { error: "Invalid email or password.", reason: "invalid_credentials" };
 
   if (verificationRequired && !user.emailVerified) {
-    return { error: "Please confirm your email first. Check your inbox for the link.", needsVerification: true, reason: "email_unverified" };
+    // Returned with the email so the login form can offer a new confirmation link.
+    // Only reached after the password matched, so it does not reveal the account.
+    return { error: "Please confirm your email first. Check your inbox for the link.", needsVerification: true, reason: "email_unverified", email };
   }
 
   await setSessionCookie(user.id);
